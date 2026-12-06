@@ -1,0 +1,4 @@
+import { useCookieBanner } from '@/hooks/use-cookie-banner';
+import { useLocale } from '@/lib/i18n';
+import { copy } from '@/data/copy';
+export function CookieBanner(){const b=useCookieBanner(),t=copy[useLocale()];if(!b.isOpen)return null;return <section className="cookie-banner" role="dialog" aria-label={t.cookies}><div><h2>{t.cookies}</h2><p>{t.cookieText}</p></div>{b.isCustomizing&&<fieldset>{(['analytics','marketing','platformAnalytics'] as const).map((key,i)=><label key={key}><input type="checkbox" checked={b.choices[key]} onChange={e=>b.setChoice(key,e.target.checked)}/>{[t.analytics,t.marketing,t.platform][i]}</label>)}</fieldset>}<div className="cookie-actions"><button className="button small" onClick={b.rejectOptional}>{t.reject}</button><button className="button small" onClick={b.acceptAll}>{t.accept}</button><button className="text-link" onClick={b.isCustomizing?b.saveChoices:b.customize}>{b.isCustomizing?t.save:t.customize}</button></div></section>}

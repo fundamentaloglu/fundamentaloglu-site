@@ -1,0 +1,5 @@
+import { ArrowUpRight } from 'lucide-react';
+import { Link } from 'react-router';
+import { copy } from '@/data/copy';
+import { useLocale, localizedPath } from '@/lib/i18n';
+export function Hero(){const l=useLocale(),t=copy[l],tr=l==='tr';return <section className="v2-hero"><div className="v2-hero-text"><p className="eyebrow">{t.eyebrow}</p><h1>{t.title}<br/><em>{t.italic}</em></h1><p className="hero-intro">{t.intro}</p><div className="v2-hero-actions"><Link className="button" to={localizedPath(l,'shop')}>{t.discover}<ArrowUpRight size={18}/></Link><Link className="hero-secondary" to={localizedPath(l,'about')}>{tr?'Beni tanı':'About me'}<ArrowUpRight size={17}/></Link></div></div><div className="v2-hero-photo"><img src="/funda-hero.jpg" alt={tr?"Yazar Funda Mentaloğlu, siyah balıkçı yaka kazakla duvara yaslanmış kıvırcık saçlı portre":"Portrait of author Funda Mentaloğlu, curly-haired, in a black turtleneck leaning against a wall"} width={1400} height={2100} fetchPriority="high"/></div></section>}
