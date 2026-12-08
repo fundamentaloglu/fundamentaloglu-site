@@ -8,11 +8,13 @@ export function HumanDesignReading() {
 	const l = useLocale();
 	const t = copy[l];
 	return (
-		<section className="reading-card-section">
-			<div className="reading-card">
+		<section className="section reading-section">
+			<div className="section-head">
 				<p className="eyebrow">{l === 'tr' ? 'CANLI OKUMA · ONLINE' : 'LIVE READING · ONLINE'}</p>
+			</div>
+			<div className="section-body">
 				<h2 className="display">{t.readingTitle}</h2>
-				<p className="body-copy">{t.readingText}</p>
+				<p className="prose">{t.readingText}</p>
 				<p className="reading-price">{l === 'tr' ? '5.500 TL · 60 dakika · online' : '5,500 TL (about 100 USD) · 60 minutes · online'}</p>
 				<a className="button" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
 					{t.readingButton}
