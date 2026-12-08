@@ -24,6 +24,7 @@ export function SiteFooter() {
 						© 2026 Funda Mentaloğlu · <a href={`mailto:${t.contactEmail}`}>{t.contactEmail}</a>
 					</p>
 					<nav className="footer-links" aria-label="Footer">
+						<Link to={localizedPath(l, l === 'tr' ? 'yazilar' : 'writing')}>{t.writing}</Link>
 						<Link to={localizedPath(l, 'about')}>{t.about}</Link>
 						<Link to={localizedPath(l, 'contact')}>{t.contact}</Link>
 						<Link to={localizedPath(l, 'privacy')}>{t.privacyTitle}</Link>
