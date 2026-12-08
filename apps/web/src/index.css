@@ -121,3 +121,407 @@ a[href*="threads"] .social-icon{color:#7B4FD6!important}
 a[href*="x.com"] .social-icon,a[href*="twitter.com"] .social-icon{color:#1A1A1A!important}
 .social-links a:hover,.footer-social a:hover{transform:translateY(-2px)}
 .social-icon{stroke-width:2.2!important}
+
+
+/* ============================================================
+   Writing (Yazılar) — self-contained: works on any page design
+   ============================================================ */
+.writing,
+.post {
+	--ink: var(--charcoal, #1a1a1a);
+	--ink-soft: var(--body-muted, #5f5b54);
+	--serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+	--sans: Poppins, 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--text-base: 17px;
+	--text-h1: clamp(40px, 5.4vw, 68px);
+	--text-h3: clamp(26px, 2.4vw, 31px);
+	--space-1: 8px;
+	--space-2: 16px;
+	--space-3: 24px;
+	--space-4: 40px;
+	--space-5: 64px;
+	--w-read: 640px;
+	--gutter: clamp(20px, 5vw, 40px);
+	--motion: 0.2s;
+	color: var(--ink);
+}
+
+.writing .lead {
+	margin: var(--space-2) 0 0;
+	font-size: var(--text-base);
+	line-height: 1.7;
+	color: var(--ink-soft);
+}
+
+.writing .eyebrow,
+.post .eyebrow {
+	color: var(--ink-soft);
+	margin: 0 0 var(--space-2);
+}
+
+.writing-head .display {
+	font-family: var(--serif);
+	font-weight: 400;
+}
+
+.post-head h1,
+.writing-entry h2 {
+	font-family: var(--serif);
+	font-weight: 500;
+}
+
+@media (max-width: 520px) {
+	.writing,
+	.post {
+		--text-base: 16.5px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.writing,
+	.post {
+		--motion: 0s;
+	}
+}
+
+.writing,
+.post {
+	width: min(calc(100% - 2 * var(--gutter)), var(--w-read));
+	min-height: 60vh;
+	margin: 0 auto;
+	padding: clamp(40px, 6vw, 80px) 0 clamp(64px, 9vw, 112px);
+}
+
+.writing-head {
+	margin-bottom: var(--space-5);
+}
+
+.writing-head .display {
+	font-size: var(--text-h1);
+	line-height: 1.04;
+	letter-spacing: -0.02em;
+}
+
+.writing-head .lead {
+	margin-top: var(--space-2);
+}
+
+.writing-cats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px var(--space-3);
+	margin-top: var(--space-4);
+	font-size: 15px;
+}
+
+.writing-cats a {
+	padding: 2px 0;
+	border-bottom: 1px solid transparent;
+	color: var(--ink-soft);
+	transition: color var(--motion), border-color var(--motion);
+}
+
+.writing-cats a:hover {
+	color: var(--clay);
+}
+
+.writing-cats a[aria-current='page'] {
+	border-bottom-color: var(--clay);
+	color: var(--ink);
+}
+
+.writing-entry {
+	padding: var(--space-4) 0;
+	border-top: 1px solid var(--rule);
+}
+
+.writing-entry:last-child {
+	border-bottom: 1px solid var(--rule);
+}
+
+.writing-date,
+.post-meta {
+	margin: 0 0 var(--space-1);
+	font-size: 13.5px;
+	letter-spacing: 0.04em;
+	line-height: 1.7;
+	color: var(--ink-soft);
+}
+
+.writing-date a,
+.post-meta a {
+	border-bottom: 1px solid var(--rule);
+	transition: color var(--motion), border-color var(--motion);
+}
+
+.writing-date a:hover,
+.post-meta a:hover {
+	border-color: var(--clay);
+	color: var(--clay);
+}
+
+.writing-entry h2,
+.post-head h1 {
+	font-variant-numeric: lining-nums;
+}
+
+.writing-entry h2 {
+	font-size: var(--text-h3);
+	line-height: 1.15;
+}
+
+.writing-entry h2 a {
+	transition: color var(--motion);
+}
+
+.writing-entry h2 a:hover {
+	color: var(--clay);
+}
+
+.writing-excerpt {
+	margin: var(--space-2) 0 0;
+	max-width: var(--w-read);
+	font-size: var(--text-base);
+	line-height: 1.75;
+}
+
+.writing-more {
+	margin: var(--space-2) 0 0;
+	font-size: 14px;
+}
+
+.writing-more a {
+	color: var(--ink-soft);
+	transition: color var(--motion);
+}
+
+.writing-more a:hover {
+	color: var(--clay);
+}
+
+.writing-empty {
+	padding: var(--space-4) 0;
+	border-top: 1px solid var(--rule);
+	color: var(--ink-soft);
+}
+
+.writing-pager {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--space-2);
+	margin-top: var(--space-4);
+}
+
+/* a single post */
+.post-head {
+	margin-bottom: var(--space-4);
+}
+
+.post-head h1 {
+	font-size: clamp(36px, 5vw, 56px);
+	line-height: 1.08;
+	letter-spacing: -0.02em;
+}
+
+.post-cover {
+	margin: 0 0 var(--space-4);
+}
+
+.post-cover img {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: min(70vh, 560px);
+}
+
+/* the essay itself: serif at reading size, ~65 characters a line */
+.post-body {
+	font-family: var(--serif);
+	font-size: clamp(19.5px, 1.9vw, 22px);
+	font-weight: 500;
+	font-variant-numeric: lining-nums;
+	line-height: 1.7;
+	hyphens: auto;
+	overflow-wrap: break-word;
+}
+
+.post-body > * + * {
+	margin-top: 1.1em;
+}
+
+.post-body h2,
+.post-body h3,
+.post-body h4 {
+	margin-top: 1.8em;
+	line-height: 1.2;
+}
+
+.post-body h2 {
+	font-size: 1.55em;
+}
+
+.post-body h3 {
+	font-size: 1.3em;
+}
+
+.post-body h4 {
+	font-size: 1.1em;
+	font-style: italic;
+}
+
+.post-body a {
+	border-bottom: 1px solid var(--clay);
+	transition: color var(--motion);
+}
+
+.post-body a:hover {
+	color: var(--clay);
+}
+
+.post-body a:not([href]) {
+	border-bottom: 0;
+}
+
+.post-body blockquote {
+	margin-left: 0;
+	padding-left: var(--space-3);
+	border-left: 2px solid var(--clay);
+	font-style: italic;
+	color: var(--ink-soft);
+}
+
+.post-body ul,
+.post-body ol {
+	padding-left: 1.4em;
+}
+
+.post-body ul {
+	list-style: disc;
+}
+
+.post-body ol {
+	list-style: decimal;
+}
+
+.post-body li + li {
+	margin-top: 0.4em;
+}
+
+.post-body img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+.post-body figure {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+.post-body figcaption {
+	margin-top: var(--space-1);
+	font-family: var(--sans);
+	font-size: 13.5px;
+	line-height: 1.6;
+	color: var(--ink-soft);
+}
+
+.post-body hr {
+	height: auto;
+	margin: 2.4em 0;
+	border: 0;
+	text-align: center;
+	color: var(--ink-soft);
+}
+
+.post-body hr::after {
+	content: '* * *';
+	letter-spacing: 0.6em;
+}
+
+.post-body code,
+.post-body pre {
+	font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+	font-size: 0.8em;
+}
+
+.post-body pre {
+	overflow-x: auto;
+	padding: var(--space-2);
+	background: rgba(26, 26, 26, 0.05);
+}
+
+.post-foot .text-link {
+	justify-self: start;
+}
+
+.post-foot {
+	display: grid;
+	gap: var(--space-4);
+	margin-top: var(--space-5);
+	padding-top: var(--space-4);
+	border-top: 1px solid var(--rule);
+}
+
+.post-neighbours {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-3);
+}
+
+.post-neighbours a {
+	font-family: var(--serif);
+	font-size: 22px;
+	line-height: 1.25;
+	transition: color var(--motion);
+}
+
+.post-neighbours a:hover {
+	color: var(--clay);
+}
+
+.post-neighbours a:last-child:nth-child(2),
+.post-neighbours a[rel='next'] {
+	grid-column: 2;
+	text-align: right;
+}
+
+.post-neighbours span {
+	display: block;
+	margin-bottom: 4px;
+	font-family: var(--sans);
+	font-size: 13px;
+	letter-spacing: 0.04em;
+	color: var(--ink-soft);
+}
+
+@media (max-width: 520px) {
+	.post-neighbours {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.post-neighbours a[rel='next'] {
+		grid-column: 1;
+		text-align: left;
+	}
+}
+
+/* private preview notice (draft links only) */
+.post-preview {
+	margin: 0 0 var(--space-4);
+	padding: var(--space-1) var(--space-2);
+	border-left: 2px solid var(--clay);
+	background: rgba(26, 26, 26, 0.04);
+	font-family: var(--sans);
+	font-size: 13.5px;
+	line-height: 1.6;
+	color: var(--ink-soft);
+}
+
+.post-preview strong {
+	margin-right: 6px;
+	letter-spacing: 0.1em;
+	color: var(--ink);
+}

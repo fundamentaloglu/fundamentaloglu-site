@@ -1,6 +1,7 @@
 import type { Route } from './+types/sitemap.xml';
 import { siteOrigin } from '@/lib/site-origin.server';
 import { getProducts } from '@/api/ecommerce-api';
+import { listSitemapEntries } from '@/lib/writing.server';
 
 type SitemapEntry = {
 	path: string;
@@ -54,8 +55,12 @@ async function getDynamicEntries(): Promise<SitemapEntry[]> {
 
 export async function loader({ request }: Route.LoaderArgs) {
 	const origin = siteOrigin(request);
+	// The writing index joins the sitemap once there is something to read there.
+	const writing = await listSitemapEntries(request);
 	const entries: SitemapEntry[] = [
 		...STATIC_PATHS.map(path => ({ path })),
+		...(writing.length > 0 ? [{ path: '/yazilar' }, { path: '/en/writing' }] : []),
+		...writing,
 		...(await getDynamicEntries()),
 	];
 
